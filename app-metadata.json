@@ -1,0 +1,13 @@
+{
+  "name": "OpenCloud",
+  "source": "https://docs.opencloud.eu/",
+  "docker_image": "opencloudeu/opencloud:9.1.1-rc.2",
+  "version": "9.1.1-rc.2",
+  "repository": "https://github.com/waskevin/tnas-app-opencloud",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "OpenCloud container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
