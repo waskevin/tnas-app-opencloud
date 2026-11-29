@@ -2,5 +2,24 @@ services:
   opencloud:
     image: opencloudeu/opencloud:4.0.10
     restart: unless-stopped
+    command:
+      - /bin/sh
+      - -c
+      - >-
+        if [ ! -f /etc/opencloud/opencloud.yaml ]; then
+        opencloud init --insecure yes --admin-password "$${INITIAL_ADMIN_PASSWORD}" --force-overwrite;
+        fi; exec opencloud server
     environment:
       TZ: Asia/Shanghai
+      OC_URL: ${OC_URL:-https://localhost:10084}
+      OC_INSECURE: "true"
+      OC_TRANSFER_SECRET: ${OC_TRANSFER_SECRET:-change-me-transfer-secret}
+      OC_JWT_SECRET: ${OC_JWT_SECRET:-change-me-jwt-secret}
+      OC_MACHINE_AUTH_APIKEY: ${OC_MACHINE_AUTH_APIKEY:-change-me-machine-auth-key}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-change-me-before-deployment}
+      PROXY_HTTP_ADDR: 0.0.0.0:9200
+    ports:
+      - "10084:9200"
+    volumes:
+      - ./config:/etc/opencloud
+      - ./data:/var/lib/opencloud

@@ -4,7 +4,7 @@ TOS 应用仓库说明：OpenCloud 的容器化部署与应用中心打包准备
 
 ## 应用简介
 
-OpenCloud 是一个可在自有 NAS 上运行的容器应用。
+OpenCloud 是自托管文件协作与 WebDAV 平台，提供文件存储、共享、Web UI 和 OIDC 登录能力。
 
 - 上游项目：https://docs.opencloud.eu/
 - Docker 镜像：opencloudeu/opencloud:4.0.10
@@ -17,7 +17,7 @@ OpenCloud 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 9.1.1-rc.2，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 4.0.10，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
 ## Docker 运行示例
 
@@ -25,7 +25,7 @@ OpenCloud 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name opencloud --restart unless-stopped -e TZ=Asia/Shanghai opencloudeu/opencloud:4.0.10
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 流程必须先运行 `opencloud init` 生成 `/etc/opencloud/opencloud.yaml`，再启动 `server`；本仓库 Compose 首次启动自动完成初始化，映射 HTTPS 容器端口 9200 到宿主 10084，并持久化 `./config` 和 `./data`。部署前请设置 `OC_URL`（HTTPS 地址）、管理员密码和三个 secret 环境变量。
 
 ## 配置与数据
 
